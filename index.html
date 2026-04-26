@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malerfirmaet Madsen – Professionelt Malerarbejde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #13171b;
+  --ink-2:  #404c5a;
+  --ink-3:  #8493a3;
+  --gold:   #b07d2e;
+  --gold-2: #c9973e;
+  --off:    #f7f4ef;
+  --white:  #ffffff;
+  --line:   rgba(19,23,27,.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Mulish', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  transition: background .35s, box-shadow .35s;
+}
+nav.solid {
+  background: rgba(247,244,239,.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: .01em;
+  line-height: 1;
+  transition: color .35s;
+}
+.brand small {
+  display: block;
+  font-family: 'Mulish', sans-serif;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+  transition: color .35s;
+}
+nav.solid .brand       { color: var(--ink); }
+nav.solid .brand small { color: var(--ink-3); }
+
+.nav-r { display: flex; align-items: center; gap: .75rem; }
+.nav-tel {
+  display: none;
+  font-size: .82rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.6);
+  transition: color .2s;
+  letter-spacing: .02em;
+}
+nav.solid .nav-tel { color: var(--ink-2); }
+.nav-tel:hover { color: var(--gold) !important; }
+@media(min-width:540px){ .nav-tel { display: block; } }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'Mulish', sans-serif;
+  font-size: .76rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .58rem 1.2rem; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-gold {
+  background: var(--gold); color: #fff;
+  box-shadow: 0 4px 16px rgba(176,125,46,.25);
+}
+.btn-gold:hover { background: var(--gold-2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(176,125,46,.35); }
+.btn-outline {
+  background: transparent; color: rgba(255,255,255,.7);
+  border: 1.5px solid rgba(255,255,255,.35);
+}
+.btn-outline:hover { color: #fff; border-color: rgba(255,255,255,.7); }
+.btn-outline-ink {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+.btn-outline-ink:hover { background: var(--ink); color: #fff; }
+.btn-lg { font-size: .82rem; padding: .82rem 1.9rem; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  height: 100svh; min-height: 600px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: #141c1c;
+}
+.hero-img img { opacity: .52; object-position: center 35%; }
+.hero-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(10,14,14,.1) 0%,
+    rgba(10,14,14,.05) 35%,
+    rgba(10,14,14,.6) 72%,
+    rgba(10,14,14,.9) 100%);
+}
+.hero-body {
+  position: relative; z-index: 2;
+  padding: 0 1.5rem 4rem;
+  max-width: 720px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin-bottom: 1.25rem;
+  opacity: 0; animation: up .7s .25s ease forwards;
+}
+.eyebrow-line { width: 26px; height: 1.5px; background: var(--gold); }
+.eyebrow-txt {
+  font-size: .65rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+  font-weight: 700; line-height: 1.0; letter-spacing: -.02em;
+  color: #fff; margin-bottom: 1.35rem;
+  opacity: 0; animation: up .8s .45s ease forwards;
+}
+.hero h1 em { font-style: italic; color: var(--gold-2); font-weight: 400; }
+.hero-sub {
+  font-size: clamp(.92rem, 2vw, 1.05rem);
+  font-weight: 300; color: rgba(255,255,255,.58);
+  line-height: 1.78; max-width: 430px; margin-bottom: 2rem;
+  opacity: 0; animation: up .8s .65s ease forwards;
+}
+.hero-btns {
+  display: flex; flex-wrap: wrap; gap: .7rem;
+  opacity: 0; animation: up .7s .85s ease forwards;
+}
+
+/* hero info strip – desktop only */
+.hero-strip {
+  display: none;
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+@media(min-width:780px){
+  .hero-strip { display: grid; grid-template-columns: repeat(3,1fr); }
+}
+.strip-cell {
+  padding: 1.2rem 2rem;
+  border-right: 1px solid rgba(255,255,255,.07);
+  display: flex; align-items: center; gap: .9rem;
+}
+.strip-cell:last-child { border-right: none; }
+.strip-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.14);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.strip-icon svg { width: 13px; height: 13px; stroke: var(--gold-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.strip-lbl { font-size: .78rem; font-weight: 300; color: rgba(255,255,255,.4); line-height: 1.4; }
+.strip-lbl strong { display: block; font-weight: 600; color: rgba(255,255,255,.82); font-size: .82rem; }
+
+/* ─── SECTIONS ─── */
+.section { padding: 5.5rem 1.5rem; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: .65rem; margin-bottom: .85rem;
+}
+.sec-eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--gold); }
+.sec-eyebrow span {
+  font-size: .63rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+}
+.h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 700; line-height: 1.06; letter-spacing: -.02em; color: var(--ink);
+}
+.h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+/* ─── SERVICES ─── */
+.services { background: var(--off); }
+.svc-head {
+  display: flex; flex-direction: column; gap: 1.5rem;
+  margin-bottom: 2.8rem;
+}
+@media(min-width:680px){
+  .svc-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+}
+.svc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line);
+}
+@media(min-width:560px){ .svc-grid { grid-template-columns: 1fr 1fr; } }
+@media(min-width:960px){ .svc-grid { grid-template-columns: repeat(4,1fr); } }
+
+.svc {
+  background: var(--off);
+  padding: 2.25rem 1.75rem 2rem;
+  position: relative; overflow: hidden;
+  transition: background .22s;
+}
+.svc:hover { background: var(--white); }
+.svc-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: .12em; color: var(--gold);
+  display: block; margin-bottom: 1.5rem;
+}
+.svc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.28rem; font-weight: 600;
+  color: var(--ink); line-height: 1.22; margin-bottom: .6rem;
+}
+.svc-desc {
+  font-size: .85rem; font-weight: 300;
+  color: var(--ink-2); line-height: 1.72;
+}
+.svc-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .32s ease;
+}
+.svc:hover .svc-bar { transform: scaleX(1); }
+
+/* ─── PHOTO GRID ─── */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 3px;
+}
+@media(min-width:680px){
+  .photos {
+    grid-template-columns: 5fr 3fr 3fr;
+    grid-template-rows: 420px;
+  }
+  .photos .p1 { grid-row: span 1; }
+}
+.photo { overflow: hidden; }
+.photo img { transition: transform 5s ease; }
+.photo:hover img { transform: scale(1.04); }
+
+/* ─── ABOUT SPLIT ─── */
+.about-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media(min-width:760px){
+  .about-wrap { grid-template-columns: 1fr 1fr; min-height: 560px; }
+}
+.about-img { position: relative; min-height: 320px; overflow: hidden; }
+.about-content {
+  background: var(--ink);
+  padding: 3.5rem 1.75rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+@media(min-width:760px){ .about-content { padding: 4rem 3.5rem; } }
+
+.about-content .h2 { color: #fff; }
+.about-content .h2 em { color: var(--gold-2); }
+.about-body {
+  font-size: .95rem; font-weight: 300;
+  color: rgba(255,255,255,.52); line-height: 1.85;
+  margin: 1.3rem 0 2rem;
+}
+.checklist { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+.checklist li {
+  display: flex; align-items: center; gap: .7rem;
+  font-size: .86rem; font-weight: 400;
+  color: rgba(255,255,255,.58);
+}
+.dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+/* ─── CTA ─── */
+.cta-sec {
+  background: var(--off);
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+.cta-inner { max-width: 700px; margin: 0 auto; }
+.cta-sec .h2 { margin-bottom: .85rem; }
+.cta-sub {
+  font-size: .97rem; font-weight: 300;
+  color: var(--ink-2); line-height: 1.75;
+  margin-bottom: 3rem; max-width: 380px;
+  margin-left: auto; margin-right: auto;
+}
+.contacts {
+  display: flex; flex-direction: column; gap: 2rem;
+  margin-bottom: 2.8rem;
+}
+@media(min-width:520px){
+  .contacts { flex-direction: row; justify-content: center; gap: 0; }
+  .contacts .divider { width: 1px; background: var(--line); margin: 0 3rem; }
+}
+.contact-item {}
+.c-type {
+  font-size: .62rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .4rem;
+}
+.c-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700; letter-spacing: -.01em;
+  color: var(--ink); line-height: 1;
+  display: block; transition: color .2s;
+}
+.c-val:hover { color: var(--gold); }
+.c-note {
+  font-size: .74rem; font-weight: 300;
+  color: var(--ink-3); margin-top: .35rem;
+}
+.cta-btns {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: .7rem;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #0c0e11;
+  padding: 1.75rem 1.5rem;
+}
+.foot-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 1.1rem;
+}
+@media(min-width:600px){
+  .foot-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.foot-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .95rem; font-weight: 600;
+  color: rgba(255,255,255,.28);
+}
+.foot-brand small {
+  display: block; font-family: 'Mulish', sans-serif;
+  font-size: .58rem; font-weight: 400; letter-spacing: .14em;
+  text-transform: uppercase; color: rgba(255,255,255,.14); margin-top: 2px;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.foot-links a { font-size: .74rem; color: rgba(255,255,255,.22); transition: color .2s; }
+.foot-links a:hover { color: var(--gold); }
+.foot-copy { font-size: .7rem; color: rgba(255,255,255,.13); }
+
+/* ─── REVEAL ─── */
+@keyframes up {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.r {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.r.on { opacity: 1; transform: translateY(0); }
+.r.d1 { transition-delay: .1s; }
+.r.d2 { transition-delay: .2s; }
+.r.d3 { transition-delay: .3s; }
+
+/* ─── BREAKPOINT PADDING ─── */
+@media(min-width:760px){
+  nav { padding: 0 3rem; }
+  .section { padding: 6.5rem 3rem; }
+  .cta-sec { padding: 7rem 3rem; }
+  .hero-body { padding: 0 3rem 5rem; }
+  footer { padding: 1.75rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="brand">
+    Malerfirmaet Madsen
+    <small>Professionelt malerarbejde</small>
+  </a>
+  <div class="nav-r">
+    <a href="tel:30265316" class="nav-tel">30 26 53 16</a>
+    <a href="#kontakt" class="btn btn-gold">Ring nu</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-img">
+    <img
+      src="https://images.pexels.com/photos/7217930/pexels-photo-7217930.jpeg?_gl=1*103o9pc*_ga*Mzc0NDc0MjQ3LjE3NzcyMjUwMzA.*_ga_8JE65Q40S6*czE3NzcyMjUwMzAkbzEkZzEkdDE3NzcyMjUwMzkkajUxJGwwJGgw/"
+      alt="Professionelt malerarbejde"
+      loading="eager"
+    >
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-txt">Malerfirmaet Madsen</span>
+    </div>
+    <h1>Nyt liv til<br>dit <em>hjem</em></h1>
+    <p class="hero-sub">
+      Jeg leverer kvalitet til tiden.
+Kontakt Mig i dag for et uforpligtende tilbud.
+    </p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn btn-gold btn-lg">Få et tilbud nu</a>
+      <a href="tel:30265316" class="btn btn-outline btn-lg">Ring: 30 26 53 16</a>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="strip-cell">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="strip-lbl"><strong>Hurtig svar</strong>Jeg svarer hurtigt på din henvendelse</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="strip-lbl"><strong>Kvalitet til tiden</strong>Jeg leverer som aftalt</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="strip-lbl"><strong>Invendigt og Udevendigt</strong>Jeg laver alt indvendigt og udvendigt malerarbejde</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="ydelser">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <div class="sec-eyebrow r"><span>Ydelser</span></div>
+        <h2 class="h2 r d1">Hvad jeg <em>tilbyder</em></h2>
+      </div>
+      <a href="#kontakt" class="btn btn-outline-ink r">Få et tilbud</a>
+    </div>
+
+    <div class="svc-grid">
+      <div class="svc r">
+        <span class="svc-n">01</span>
+        <h3 class="svc-title">Indvendigt & udvendigt malerarbejde</h3>
+        <p class="svc-desc">Alt indvendigt og udvendigt malerarbejde — vægge, lofter, facader og træværk.</p>
+        <div class="svc-bar"></div>
+      </div>
+      <div class="svc r d1">
+        <span class="svc-n">02</span>
+        <h3 class="svc-title">Spartel og filt</h3>
+        <p class="svc-desc">Professionel spartling og filtning til en jævn og flot overflade.</p>
+        <div class="svc-bar"></div>
+      </div>
+      <div class="svc r d2">
+        <span class="svc-n">03</span>
+        <h3 class="svc-title">Tapetsering</h3>
+        <p class="svc-desc">Tapetsering udført med omhu og præcision.</p>
+        <div class="svc-bar"></div>
+      </div>
+      <div class="svc r d3">
+        <span class="svc-n">04</span>
+        <h3 class="svc-title">Mikrocement</h3>
+        <p class="svc-desc">Moderne mikrocement-overflader til gulve, vægge og badeværelser.</p>
+        <div class="svc-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GRID -->
+<div class="photos">
+  <div class="photo p1">
+    <img src="https://images.pexels.com/photos/5583116/pexels-photo-5583116.jpeg?_gl=1*pqi8yy*_ga*Mzc0NDc0MjQ3LjE3NzcyMjUwMzA.*_ga_8JE65Q40S6*czE3NzcyMjUwMzAkbzEkZzEkdDE3NzcyMjUyOTckajEwJGwwJGgw" alt="Malerarbejde" loading="lazy">
+  </div>
+  <div class="photo">
+    <img src="https://images.pexels.com/photos/7896658/pexels-photo-7896658.jpeg?_gl=1*1szztmv*_ga*Mzc0NDc0MjQ3LjE3NzcyMjUwMzA.*_ga_8JE65Q40S6*czE3NzcyMjUwMzAkbzEkZzEkdDE3NzcyMjYzMTQkajYwJGwwJGgwS" alt="Renovering" loading="lazy">
+  </div>
+  <div class="photo">
+    <img src="https://images.pexels.com/photos/5691549/pexels-photo-5691549.jpeg?_gl=1*1bbrl91*_ga*Mzc0NDc0MjQ3LjE3NzcyMjUwMzA.*_ga_8JE65Q40S6*czE3NzcyMjUwMzAkbzEkZzEkdDE3NzcyMjYyNjQkajUwJGwwJGgw">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="om">
+  <div class="about-img">
+    <img src="https://images.pexels.com/photos/5767932/pexels-photo-5767932.jpeg?_gl=1*x9a3k1*_ga*Mzc0NDc0MjQ3LjE3NzcyMjUwMzA.*_ga_8JE65Q40S6*czE3NzcyMjUwMzAkbzEkZzEkdDE3NzcyMjU3MjckajM5JGwwJGgw" alt="Joakim Madsen" loading="lazy">
+  </div>
+  <div class="about-content">
+    <div class="sec-eyebrow r" style="--gold:#c9973e;"><span style="color:#c9973e;">Om os</span></div>
+    <h2 class="h2 r d1" style="margin-top:.5rem;">Lokalt firma<br>du kan <em>stole på</em></h2>
+    <p class="about-body r d2">
+      Jeg hedder Joakim Madsen, og hos Malerfirmaet Madsen lægger vi vægt på det gode håndværk. Jeg svarer hurtigt på din henvendelse og sørger for, at dit projekt kommer sikkert i mål.
+    </p>
+    <ul class="checklist r d3">
+      <li><span class="dot"></span>Jeg leverer kvalitet til tiden</li>
+      <li><span class="dot"></span>Jeg laver både inde og udevendigt arbejde</li>
+      <li><span class="dot"></span>Jeg svarer hurtigt på din henvendelse</li>
+    </ul>
+    <a href="#kontakt" class="btn btn-gold r d3">Få et uforpligtende tilbud</a>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-sec" id="kontakt">
+  <div class="cta-inner">
+    <div class="sec-eyebrow r" style="justify-content:center;margin-bottom:1rem;"><span>Kontakt</span></div>
+    <h2 class="h2 r d1">Skal vi i gang med<br>dit <em>næste projekt?</em></h2>
+    <p class="cta-sub r d2">Ring eller skriv for uforpligtende tilbud.</p>
+
+    <div class="contacts r d2">
+      <div class="contact-item">
+        <p class="c-type">Telefon</p>
+        <a href="tel:30265316" class="c-val">30 26 53 16</a>
+        <p class="c-note">Joakim Madsen</p>
+      </div>
+      <div class="divider"></div>
+      <div class="contact-item">
+        <p class="c-type">Email</p>
+        <a href="mailto:Joakimklemme@gmail.com" class="c-val" style="font-size:clamp(1rem,3vw,1.65rem);word-break:break-all;">Joakimklemme@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="cta-btns r d3">
+      <a href="tel:30265316" class="btn btn-gold btn-lg">Ring nu</a>
+      <a href="mailto:Joakimklemme@gmail.com" class="btn btn-outline-ink btn-lg">Send en mail</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      Malerfirmaet Madsen
+      <small>CVR: 41953071</small>
+    </div>
+    <div class="foot-links">
+      <a href="tel:30265316">Tlf: 30 26 53 16</a>
+      <a href="mailto:Joakimklemme@gmail.com">Joakimklemme@gmail.com</a>
+      <a href="#ydelser">Ydelser</a>
+      <a href="#om">Om os</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <span class="foot-copy">© 2026 Malerfirmaet Madsen</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 30);
+  }, { passive: true });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+  const heroImg = document.querySelector('.hero-img img');
+  if (heroImg) {
+    heroImg.style.transform = 'scale(1.05)';
+    setTimeout(() => {
+      heroImg.style.transition = 'transform 9s ease';
+      heroImg.style.transform = 'scale(1)';
+    }, 50);
+  }
+</script>
+</body>
+</html>
